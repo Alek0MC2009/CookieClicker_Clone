@@ -31,10 +31,11 @@ public class MainPanel extends JPanel{
         }catch(IOException e){
             e.printStackTrace();
         }
-
+        bkInput = new JTextField();
         if (save.getFile().exists()){
             cookies = save.getBigDecimal(SaveUtils.SECTION_MAIN, SaveUtils.KEY_COOKIES, BigDecimal.ZERO);
             bakeryName = save.getString(SaveUtils.SECTION_OTHER, SaveUtils.KEY_BAKERY_NAME, "Test Bakery");
+            bkInput.setText(bakeryName);
             cpc = save.getInt(SaveUtils.SECTION_MAIN, SaveUtils.KEY_CPC, 1);
             cps = save.getBigDecimal(SaveUtils.SECTION_MAIN, SaveUtils.KEY_CPS, BigDecimal.ZERO);
         }
@@ -93,5 +94,30 @@ public class MainPanel extends JPanel{
             cookieLbl.setText(cookies.toPlainString());
             save.setBigNumber(SaveUtils.SECTION_MAIN, SaveUtils.KEY_COOKIES, cookies);
         });
+
+        bkInput = new JTextField(bakeryName);
+        bkInput.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
+        bkInput.setAlignmentX(CENTER_ALIGNMENT);
+        leftPanel.add(bkInput);
+
+        bkSubmit = new JButton("Submit");
+        bkSubmit.setAlignmentX(RIGHT_ALIGNMENT);
+        leftPanel.add(bkSubmit);
+
+        bkSubmit.addActionListener(e ->{
+            bakeryName = bkInput.getText();
+            if (bakeryName.trim().isEmpty()){
+                JOptionPane.showMessageDialog(null, "No puedes tener un nombre vacio", "ERROR",  JOptionPane.ERROR_MESSAGE);
+                bakeryName = "Default bakery";
+                bkInput.setText(bakeryName);
+            }
+            else {
+                bakeryName = bkInput.getText();
+                bkInput.setText(bakeryName);
+                save.setString(SaveUtils.SECTION_OTHER, SaveUtils.KEY_BAKERY_NAME, bakeryName);
+            }
+        });
+
+
     }
 }
