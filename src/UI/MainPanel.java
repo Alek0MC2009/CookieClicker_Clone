@@ -106,7 +106,7 @@ public class MainPanel extends JPanel{
 
         bkSubmit.addActionListener(e ->{
             bakeryName = bkInput.getText();
-            if (bakeryName.trim().isEmpty()){
+            if (bakeryName.trim().isEmpty()){ // comprobar si esta vacio
                 JOptionPane.showMessageDialog(null, "No puedes tener un nombre vacio", "ERROR",  JOptionPane.ERROR_MESSAGE);
                 bakeryName = "Default bakery";
                 bkInput.setText(bakeryName);
