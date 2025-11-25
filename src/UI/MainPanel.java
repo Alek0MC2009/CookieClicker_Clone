@@ -94,15 +94,18 @@ public class MainPanel extends JPanel{
             cookieLbl.setText(cookies.toPlainString());
             save.setBigNumber(SaveUtils.SECTION_MAIN, SaveUtils.KEY_COOKIES, cookies);
         });
+        JPanel inputPanel = new JPanel();
+        inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.X_AXIS));
 
         bkInput = new JTextField(bakeryName);
         bkInput.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
         bkInput.setAlignmentX(CENTER_ALIGNMENT);
-        leftPanel.add(bkInput);
+        bkInput.setMaximumSize(new Dimension(200, 40));
+        inputPanel.add(bkInput);
 
         bkSubmit = new JButton("Submit");
         bkSubmit.setAlignmentX(RIGHT_ALIGNMENT);
-        leftPanel.add(bkSubmit);
+        inputPanel.add(bkSubmit);
 
         bkSubmit.addActionListener(e ->{
             bakeryName = bkInput.getText();
@@ -117,6 +120,8 @@ public class MainPanel extends JPanel{
                 save.setString(SaveUtils.SECTION_OTHER, SaveUtils.KEY_BAKERY_NAME, bakeryName);
             }
         });
+        inputPanel.setAlignmentX(CENTER_ALIGNMENT);
+        leftPanel.add(inputPanel);
 
 
     }
